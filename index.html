@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <title>الهروب من السجن — LOCKDOWN</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="shell" aria-label="لعبة الهروب من السجن">
+  <canvas id="game" width="360" height="640"></canvas>
+  <div id="hud" class="hidden">
+    <div class="topbar"><span id="health">❤❤❤</span><span id="timer">00:00</span><span id="keys">🔑 0</span><button id="pause" aria-label="إيقاف مؤقت">Ⅱ</button></div>
+    <div class="status"><span id="alert">مستوى الإنذار: طبيعي</span><span id="hiddenState"></span></div>
+    <div id="objective"><b>الهدف</b><span></span></div>
+    <button id="inventoryBtn" class="inventory">الحقيبة <span>⌄</span></button>
+    <div id="inventory" class="hidden"></div>
+  </div>
+  <div id="controls" class="hidden" dir="ltr"><div id="joystick"><div id="stick"></div></div><button id="action">تفاعل</button></div>
+  <div id="toast"></div>
+  <section id="menu" class="screen"><div class="menu-bg"><i></i><i></i><i></i></div><div class="brand"><small>PRISON BREAK</small><h1>الهروب من السجن</h1><p>LOCKDOWN</p></div><div class="menu-actions"><button data-start>▶ ابدأ اللعبة</button><button id="continue" data-continue class="hidden">▶ متابعة</button><button data-screen="settings">⚙ الإعدادات</button><button data-screen="help">؟ طريقة اللعب</button></div><p class="tip">تحرّك بصمت. لا تدعهم يرونك.</p></section>
+  <section id="tutorial" class="dialog hidden"><button class="skip" data-skip>تخطي التعليمات</button><strong id="tTitle"></strong><p id="tText"></p></section>
+  <section id="help" class="screen panel hidden"><h2>طريقة اللعب</h2><div class="help-grid"><p>◉ <b>الحركة</b><br>حرّك عصا التحكم في الأسفل.</p><p>✦ <b>التفاعل</b><br>اقترب واضغط زر الإجراء.</p><p>⚠ <b>التخفي</b><br>ابقَ خارج مخاريط رؤية الحراس والكاميرات.</p><p>▣ <b>الاختباء</b><br>استخدم الخزائن والمناطق المظلمة.</p><p>🔑 <b>الأدوات</b><br>اجمع العناصر من أجل فتح المسارات.</p><p>⇱ <b>الهروب</b><br>اتبع الهدف الظاهر في الأعلى.</p></div><button data-back>رجوع</button></section>
+  <section id="settings" class="screen panel hidden"><h2>الإعدادات</h2><label>الصوت <input id="sound" type="checkbox" checked></label><label>الموسيقى <input id="music" type="checkbox" checked></label><label>الاهتزاز <input id="vibration" type="checkbox" checked></label><label>حساسية التحكم <input id="sensitivity" type="range" min="0.6" max="1.5" step=".1" value="1"></label><button id="saveSettings">حفظ</button><button id="reset">إعادة ضبط التقدم</button><button data-back>رجوع</button></section>
+  <section id="pauseMenu" class="screen panel hidden"><h2>متوقف مؤقتًا</h2><button data-resume>استئناف</button><button data-screen="help">طريقة اللعب</button><button data-screen="settings">الإعدادات</button><button data-menu>القائمة الرئيسية</button></section>
+  <section id="caught" class="screen panel hidden"><h2>تم القبض عليك!</h2><p>خسرت نقطة صحة، لكن لا تزال لديك فرصة.</p><button data-retry>حاول مرة أخرى</button><button data-menu>العودة إلى القائمة الرئيسية</button></section>
+  <section id="victory" class="screen panel hidden"><h2>تم الهروب بنجاح!</h2><p>لقد تمكنت من الخروج من السجن.</p><div id="stats"></div><button data-start>العب مجددًا</button><button data-menu>القائمة الرئيسية</button></section>
+</main><script src="game.js"></script>
+</body></html>
